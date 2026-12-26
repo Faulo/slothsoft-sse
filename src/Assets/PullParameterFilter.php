@@ -15,5 +15,9 @@ class PullParameterFilter extends AbstractMapParameterFilter {
             'lastId' => new IntegerSanitizer()
         ];
     }
+    
+    public function bindArguments(array $sanitized): PullArguments {
+        return new PullArguments($sanitized['name'], $sanitized['lastId']);
+    }
 }
 

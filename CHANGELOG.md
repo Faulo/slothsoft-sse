@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.12.2] - 2026-12-26
+
+### Changed
+
+- Require Farah 2.0.0-RC1 or later in the 2.x series and Core 1.17.1 or later. The SSE pull asset uses Farah 2’s typed arguments and keeps the existing URL parameters and event stream.
+- `PullBuilder::buildExecutableStrategies()` takes a required third `AssetArgumentsInterface` parameter and expects a `PullArguments` instance.
+
 ## [1.12.1] - 2026-11-23
 
 ### Fixed
@@ -192,7 +199,8 @@
 
 - Publish the initial Farah SSE module with a PHP 7.2 minimum, including database-backed servers, chunked `text/event-stream` output with heartbeat comments, and browser client code.
 
-[Unreleased]: https://github.com/Faulo/slothsoft-sse/compare/1.12.1...HEAD
+[Unreleased]: https://github.com/Faulo/slothsoft-sse/compare/1.12.2...HEAD
+[1.12.2]: https://github.com/Faulo/slothsoft-sse/compare/1.12.1...1.12.2
 [1.12.1]: https://github.com/Faulo/slothsoft-sse/compare/1.12.0...1.12.1
 [1.12.0]: https://github.com/Faulo/slothsoft-sse/compare/1.11.3...1.12.0
 [1.11.3]: https://github.com/Faulo/slothsoft-sse/compare/1.11.2...1.11.3
