@@ -3,6 +3,7 @@ declare(strict_types = 1);
 
 namespace Slothsoft\SSE\API;
 
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use Slothsoft\Farah\FarahUrl\FarahUrl;
 use Slothsoft\Farah\FarahUrl\FarahUrlAuthority;
 use Slothsoft\Farah\Module\Module;
@@ -14,10 +15,13 @@ class AssetsModuleTest extends AbstractModuleTest {
         return FarahUrlAuthority::createFromVendorAndModule('slothsoft', 'sse');
     }
     
-    /** @runInSeparateProcess */
+    #[RunInSeparateProcess]
     public function testPullAssetResolvesToEventStream(): void {
         $url = FarahUrl::createFromReference('farah://slothsoft@sse/api/pull?name=%20stream-test%20&lastId=0042');
-        $result = Module::resolveToResult($url);
+        $result = Module::resolveToResult($url->withFragment('xml'));
+        self::assertSame('', $result->createRealUrl()->getFragment());
+        self::assertSame($result, Module::resolveToResult($url));
+        self::assertSame($result, Module::resolveToResult($url->withFragment('html')));
         $arguments = $result->createRealUrl()->getQueryArguments();
         
         self::assertSame('stream-test', $arguments->get('name'));

@@ -3,6 +3,7 @@ declare(strict_types = 1);
 
 namespace Slothsoft\SSE\Assets;
 
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -10,11 +11,14 @@ use PHPUnit\Framework\TestCase;
  *
  * @see PullBuilder
  *
+ * @internal
+ *
  * @todo auto-generated
  */
 final class PullBuilderTest extends TestCase {
     
+    #[Test]
     public function testClassExists(): void {
-        $this->assertTrue(class_exists(PullBuilder::class), "Failed to load class 'Slothsoft\SSE\Assets\PullBuilder'!");
+        $this->assertTrue(class_exists(PullBuilder::class), 'Failed to load class ' . PullBuilder::class . '.');
     }
 }

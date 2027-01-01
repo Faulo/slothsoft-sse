@@ -22,6 +22,12 @@ class ServerResultBuilder implements ResultBuilderStrategyInterface {
         return false;
     }
     
+    public function normalizeStreamIdentifier(ExecutableInterface $context, FarahUrlStreamIdentifier $requested): FarahUrlStreamIdentifier {
+        return $this->isDifferentFromDefault($requested)
+            ? $requested
+            : FarahUrlStreamIdentifier::createEmpty();
+    }
+    
     public function buildResultStrategies(ExecutableInterface $context, FarahUrlStreamIdentifier $type): ResultStrategies {
         $streamBuilder = new EventStreamBuilder(new EventGenerator($this->server));
         return new ResultStrategies($streamBuilder);

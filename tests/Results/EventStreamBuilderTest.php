@@ -3,6 +3,7 @@ declare(strict_types = 1);
 
 namespace Slothsoft\SSE\Results;
 
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -10,11 +11,14 @@ use PHPUnit\Framework\TestCase;
  *
  * @see EventStreamBuilder
  *
+ * @internal
+ *
  * @todo auto-generated
  */
 final class EventStreamBuilderTest extends TestCase {
     
+    #[Test]
     public function testClassExists(): void {
-        $this->assertTrue(class_exists(EventStreamBuilder::class), "Failed to load class 'Slothsoft\SSE\Results\EventStreamBuilder'!");
+        $this->assertTrue(class_exists(EventStreamBuilder::class), 'Failed to load class ' . EventStreamBuilder::class . '.');
     }
 }

@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [1.12.3] - 2027-01-01
+
+### Changed
+
+- Require Farah 2.x from 2.1.0 and Core 1.x from 1.18.0.
+
+### Fixed
+
+- Implement Farah's stream identifier normalization in `ServerResultBuilder`. The pull asset again serves the same unbuffered event stream with or without a URL fragment.
+
 ## [1.12.2] - 2026-12-26
 
 ### Changed
@@ -199,7 +209,8 @@
 
 - Publish the initial Farah SSE module with a PHP 7.2 minimum, including database-backed servers, chunked `text/event-stream` output with heartbeat comments, and browser client code.
 
-[Unreleased]: https://github.com/Faulo/slothsoft-sse/compare/1.12.2...HEAD
+[Unreleased]: https://github.com/Faulo/slothsoft-sse/compare/1.12.3...HEAD
+[1.12.3]: https://github.com/Faulo/slothsoft-sse/compare/1.12.2...1.12.3
 [1.12.2]: https://github.com/Faulo/slothsoft-sse/compare/1.12.1...1.12.2
 [1.12.1]: https://github.com/Faulo/slothsoft-sse/compare/1.12.0...1.12.1
 [1.12.0]: https://github.com/Faulo/slothsoft-sse/compare/1.11.3...1.12.0
